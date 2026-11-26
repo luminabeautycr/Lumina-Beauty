@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacto · LÚMINA Beauty · Alajuelita, San José</title>
+  <meta name="description" content="Contacto, ubicación y horarios de LÚMINA Beauty: atención en casa y a domicilio en Alajuelita, San José, Costa Rica.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="contacto">
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Contacto</span>
+          <h1 class="section-title">Hablemos de tu cita</h1>
+          <p class="section-sub">Atendemos en casa y a domicilio en la zona de Alajuelita y alrededores. Reserva en línea cuando quieras; también encontrás nuestros horarios y canales de contacto aquí.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div style="display:grid;gap:1.2rem">
+            <div class="info-card reveal">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11a7 7 0 1 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+              <div>
+                <h4>Ubicación general</h4>
+                <p id="addrLine">Alajuelita, San José, Costa Rica</p>
+                <p class="muted" style="font-size:.84rem;margin-top:.4rem">Para domicilio coordinamos el punto exacto al confirmar tu reserva.</p>
+              </div>
+            </div>
+
+            <div class="info-card reveal reveal-d1">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span>
+              <div style="flex:1">
+                <h4>Horarios de atención</h4>
+                <div class="hours-list" id="hoursList"></div>
+              </div>
+            </div>
+
+            <div class="info-card reveal reveal-d2">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5M6.5 9.5V20h11V9.5"/></svg></span>
+              <div>
+                <h4>Modalidad de servicio</h4>
+                <p><strong>En casa:</strong> atendemos en nuestro espacio de Alajuelita.<br><strong>A domicilio:</strong> nos desplazamos a tu ubicación; la tarifa se confirma según la zona.</p>
+              </div>
+            </div>
+
+            <div class="info-card reveal reveal-d3">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l1.5 4.5L8.2 10a12 12 0 0 0 5.8 5.8l1.5-2.3L20 15v4a1.6 1.6 0 0 1-1.7 1.6C10.4 19.7 4.3 13.6 3.4 5.7A1.6 1.6 0 0 1 5 4z"/></svg></span>
+              <div style="flex:1" id="contactChannel">
+                <h4>Canal directo</h4>
+                <div id="whatsappZone"></div>
+                <div id="socialZone" style="margin-top:.9rem"></div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="form-card reveal reveal-d1" style="position:sticky;top:96px">
+              <h3 style="font-size:1.6rem;margin-bottom:.6rem">Reserva sin complicaciones</h3>
+              <p class="muted" style="font-size:.92rem">No necesitas crear cuenta. Elige servicios, fecha disponible y tu información de contacto; la solicitud llega a la administración para confirmarte.</p>
+              <ul class="value-list" style="margin-top:1.2rem">
+                <li class="value-item"><span class="ic">1</span><span><strong>Elige uno o varios servicios</strong><span>Uñas, cejas y pestañas combinables en una cita.</span></span></li>
+                <li class="value-item"><span class="ic">2</span><span><strong>Selecciona fecha y hora disponible</strong><span>Solo mostramos franjas libres; sin cruces de citas.</span></span></li>
+                <li class="value-item"><span class="ic">3</span><span><strong>Envíanos tus datos</strong><span>Nombre y teléfono; correo y dirección solo si lo deseas.</span></span></li>
+              </ul>
+              <a class="btn btn--primary btn--block" href="reservar.html" style="margin-top:1.2rem">Ir a reservar cita</a>
+              <p class="date-note" style="text-align:center">Domingo cerrado · Consulta la disponibilidad en el calendario.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/contacto.js"></script>
+</body>
+</html>

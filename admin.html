@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administración · LÚMINA Beauty</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="adm-body">
+
+  <!-- ===== Acceso privado ===== -->
+  <div class="adm-login-wrap" id="loginWrap">
+    <form class="adm-login" id="loginForm" novalidate>
+      <div class="brand-name">LÚMINA <em style="color:#9C7CB8">Beauty</em></div>
+      <div class="brand-sub">Panel de administración</div>
+      <h2>Acceso exclusivo</h2>
+      <p class="hint">Este espacio es privado para las dos administradoras autorizadas. No está abierto al público ni permite registro de nuevas personas.</p>
+      <div class="field">
+        <label for="adUser">Usuario</label>
+        <input type="text" id="adUser" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="adPass">Contraseña</label>
+        <input type="password" id="adPass" autocomplete="current-password">
+      </div>
+      <p class="login-err" id="loginErr"></p>
+      <button class="abtn abtn--primary" type="submit" style="width:100%;justify-content:center;padding:.8rem">Ingresar al panel</button>
+      <a class="muted-sm" href="index.html" style="display:block;text-align:center;margin-top:1.1rem">← Volver al sitio público</a>
+    </form>
+  </div>
+
+  <!-- ===== Panel ===== -->
+  <div class="adm-shell hidden" id="admShell">
+    <aside class="adm-side">
+      <div class="brand-mini">
+        <span class="mark">L</span>
+        <span><b>LÚMINA</b><small>Beauty Admin</small></span>
+      </div>
+      <nav class="adm-nav" id="admNav">
+        <button data-view="resumen" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20V4M4 20h16M8 16v-5M12.5 16V8M17 16v-8"/></svg> Resumen</button>
+        <button data-view="citas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 9.5h16M8 3.5v3M16 3.5v3"/></svg> Citas</button>
+        <button data-view="calendario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 9.5h16M8 3.5v3M16 3.5v3"/></svg> Calendario</button>
+        <button data-view="servicios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11.5V6a1.2 1.2 0 0 1 2.4 0v4.5M10.4 10V4.8a1.2 1.2 0 0 1 2.4 0V10M12.8 10.4V6a1.2 1.2 0 0 1 2.4 0v6"/></svg> Servicios</button>
+        <button data-view="promociones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11"/></svg> Promociones</button>
+        <button data-view="galeria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M4.5 17.5l4.5-4.5 3.5 3.5 3-3 4 4"/></svg> Galería</button>
+        <button data-view="clientas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.4"/><path d="M3.5 19.5a5.5 5.5 0 0 1 11 0M16 5.2a3.4 3.4 0 0 1 0 6.3M17.5 14.4a5.5 5.5 0 0 1 3 5.1"/></svg> Clientas y sellos</button>
+        <button data-view="opiniones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/></svg> Opiniones</button>
+        <button data-view="config"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/></svg> Configuración</button>
+      </nav>
+      <div class="adm-side-foot">
+        <div class="adm-user" id="admUserLabel">Sesión</div>
+        <button class="abtn abtn--sm" id="admLogout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4H7.5A1.5 1.5 0 0 0 6 5.5v13A1.5 1.5 0 0 0 7.5 20H14"/><path d="M16 8.5L19.5 12 16 15.5M9.5 12H19"/></svg> Cerrar sesión</button>
+        <a class="abtn abtn--sm" href="index.html">Ver sitio público</a>
+      </div>
+    </aside>
+
+    <main class="adm-main">
+      <div class="adm-topbar">
+        <h1 id="viewTitle">Resumen del negocio</h1>
+        <span class="date-chip" id="todayChip"></span>
+      </div>
+
+      <!-- Resumen -->
+      <section class="adm-section current" id="view-resumen">
+        <div class="stat-row" id="statRow"></div>
+        <div class="adm-grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Próximas citas</h3><button class="abtn abtn--sm" data-goto="citas">Ir a citas</button></div>
+            <div id="upcomingList"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Servicios más solicitados</h3></div>
+            <div id="topServices"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-head"><h3>Ingresos estimados (citas completadas)</h3><span class="muted-sm">Se calcula con precios registrados; si un servicio no tiene precio aún, no suma.</span></div>
+          <div id="revenueBox"></div>
+        </div>
+      </section>
+
+      <!-- Citas -->
+      <section class="adm-section" id="view-citas">
+        <div class="panel">
+          <div class="tabs" id="citaTabs">
+            <button class="tab active" data-f="all">Todas</button>
+            <button class="tab" data-f="pending">Pendientes</button>
+            <button class="tab" data-f="confirmed">Confirmadas</button>
+            <button class="tab" data-f="completed">Completadas</button>
+            <button class="tab" data-f="rejected">Rechazadas</button>
+          </div>
+          <div class="adm-table-wrap"><table class="adm-table" id="citasTable"></table></div>
+        </div>
+      </section>
+
+      <!-- Calendario -->
+      <section class="adm-section" id="view-calendario">
+        <div class="adm-grid-2">
+          <div class="panel">
+            <div class="cal-head">
+              <button class="abtn abtn--sm" id="calPrev">‹ Mes anterior</button>
+              <h3 id="calTitle" style="margin:0;font-family:var(--font-display)"></h3>
+              <button class="abtn abtn--sm" id="calNext">Mes siguiente ›</button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+          </div>
+          <div class="panel" id="calDetail">
+            <div class="panel-head"><h3>Detalle del día</h3></div>
+            <div id="calDayDetail"><p class="muted-sm">Selecciona un día del calendario para ver citas y bloqueos.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Servicios -->
+      <section class="adm-section" id="view-servicios">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Catálogo de servicios</h3>
+            <button class="abtn abtn--primary" id="addServiceBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Nuevo servicio</button>
+          </div>
+          <div class="adm-table-wrap"><table class="adm-table" id="servicesTable"></table></div>
+        </div>
+      </section>
+
+      <!-- Promociones -->
+      <section class="adm-section" id="view-promociones">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Promociones y temporadas</h3>
+            <button class="abtn abtn--primary" id="addPromoBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> Nueva promoción</button>
+          </div>
+          <div id="promoAdminList"></div>
+        </div>
+      </section>
+
+      <!-- Galería -->
+      <section class="adm-section" id="view-galeria">
+        <div class="panel">
+          <div class="panel-head"><h3>Fotografías de trabajos</h3><span class="muted-sm">Se muestran en la galería pública automáticamente.</span></div>
+          <div class="afield-row" style="margin-bottom:1rem">
+            <div class="afield"><label>Categoría de la foto a subir</label>
+              <select id="galCat"><option value="nails">Uñas</option><option value="brows">Cejas</option><option value="lashes">Pestañas</option></select>
+            </div>
+            <div class="afield"><label>Subir imágenes (varias)</label>
+              <input type="file" id="galFile" accept="image/*" multiple>
+            </div>
+          </div>
+          <div class="adm-gal-grid" id="admGalGrid"></div>
+        </div>
+      </section>
+
+      <!-- Clientas -->
+      <section class="adm-section" id="view-clientas">
+        <div class="panel">
+          <div class="panel-head"><h3>Clientas e historial</h3><span class="muted-sm">Los sellos se acumulan por visita completada.</span></div>
+          <div class="adm-table-wrap"><table class="adm-table" id="clientsTable"></table></div>
+        </div>
+      </section>
+
+      <!-- Opiniones -->
+      <section class="adm-section" id="view-opiniones">
+        <div class="adm-grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Testimonios publicados</h3><button class="abtn abtn--primary" id="addTestBtn">Nueva opinión</button></div>
+            <div id="testList"></div>
+          </div>
+          <div class="panel">
+            <h3 style="margin-top:0">Estado público</h3>
+            <p class="muted-sm">Solo los testimonios marcados como visibles se muestran en la página de Inicio.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Configuración -->
+      <section class="adm-section" id="view-config">
+        <div class="adm-grid-2">
+          <div class="panel">
+            <div class="panel-head"><h3>Horarios de atención</h3></div>
+            <div id="hoursForm"></div>
+            <button class="abtn abtn--primary" id="saveHours">Guardar horarios</button>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Tarifas de domicilio</h3></div>
+            <div class="afield"><label>Tarifa base de desplazamiento (vacío = por cotizar)</label>
+              <input type="number" id="visitBase" min="0" placeholder="Ej. 5000">
+            </div>
+            <div id="zoneRows"></div>
+            <button class="abtn abtn--sm" id="addZone">+ Agregar zona</button>
+            <button class="abtn abtn--primary" id="saveVisit" style="margin-left:.5rem">Guardar tarifas</button>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Club LÚMINA</h3></div>
+            <div class="afield"><label>Sellos necesarios para la recompensa</label><input type="number" id="clubNeeded" min="1" max="30"></div>
+            <div class="afield"><label>Descripción de la recompensa</label><textarea id="clubReward"></textarea></div>
+            <button class="abtn abtn--primary" id="saveClub">Guardar club</button>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Contacto y redes</h3></div>
+            <div class="afield"><label>Dirección general</label><input type="text" id="setAddress"></div>
+            <div class="afield"><label>WhatsApp (número con código de país, sin "+" ni espacios)</label><input type="text" id="setWa" placeholder="50688888888"></div>
+            <div class="afield"><label>Instagram (URL completa)</label><input type="url" id="setIg" placeholder="https://instagram.com/..."></div>
+            <div class="afield"><label>Facebook (URL completa)</label><input type="url" id="setFb"></div>
+            <div class="afield"><label>TikTok (URL completa)</label><input type="url" id="setTt"></div>
+            <button class="abtn abtn--primary" id="saveContact">Guardar contacto</button>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Seguridad</h3></div>
+            <div class="afield"><label>Contraseña actual</label><input type="password" id="curPass"></div>
+            <div class="afield"><label>Nueva contraseña</label><input type="password" id="newPass"></div>
+            <button class="abtn abtn--warn" id="changePass">Cambiar contraseña de esta administradora</button>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h3>Respaldo de datos</h3></div>
+            <p class="muted-sm">Los datos viven en este navegador (localStorage). Exporta el respaldo y guárdalo; impórtalo al cambiar de equipo.</p>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+              <button class="abtn abtn--primary" id="exportBtn">Exportar JSON</button>
+              <label class="abtn" style="cursor:pointer">Importar JSON<input type="file" id="importFile" accept="application/json" hidden></label>
+              <button class="abtn abtn--danger" id="resetBtn">Restablecer datos de demo</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal genérico -->
+  <div class="modal-backdrop" id="admModal">
+    <div class="modal">
+      <div class="modal-head"><h3 id="amTitle"></h3>
+        <button class="modal-close" id="amClose" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div id="amBody"></div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/disponibilidad.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/admin-sections.js"></script>
+  <script src="js/admin-more.js"></script>
+</body>
+</html>

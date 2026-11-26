@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galería · LÚMINA Beauty · Uñas, cejas y pestañas</title>
+  <meta name="description" content="Fotografías de trabajos reales de LÚMINA Beauty separadas por uñas, cejas y pestañas.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="galeria">
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="section" style="padding-bottom:1rem">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Galería</span>
+          <h1 class="section-title">Nuestros trabajos</h1>
+          <p class="section-sub">Fotos reales de uñas, cejas y pestañas. Filtra por categoría y descubre el estilo LÚMINA.</p>
+        </div>
+        <div class="filter-chips reveal" id="galChips"></div>
+        <div class="gal-grid" id="galGrid"></div>
+        <div id="galEmpty" class="hidden"></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>¿Quieres un look como los de la galería?</h2>
+          <p>Agenda tu cita en pocos pasos; elige servicios, fecha y modalidad sin necesidad de cuenta.</p>
+          <div style="display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem">
+            <a class="btn btn--primary" href="reservar.html">Reservar cita</a>
+            <a class="btn btn--ghost" style="border-color:#EFE3D2;color:#fff" href="servicios.html">Ver servicios</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <button class="close-lb" id="lbClose" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+    <figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/galeria.js"></script>
+</body>
+</html>

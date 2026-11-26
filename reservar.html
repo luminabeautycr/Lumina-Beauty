@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reservar cita · LÚMINA Beauty</title>
+  <meta name="description" content="Reserva tu cita de uñas, cejas o pestañas con LÚMINA Beauty: elige servicios, fecha disponible y modalidad en casa o a domicilio. Sin necesidad de cuenta.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="reservar">
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="section" style="padding-top:2.4rem">
+      <div class="container" style="max-width:900px">
+        <div class="section-head reveal" style="margin-bottom:1.6rem">
+          <span class="eyebrow">Reservar cita</span>
+          <h1 class="section-title">Agenda en pocos pasos</h1>
+          <p class="section-sub">Sin registro obligatorio. Primero elegimos los servicios, luego la fecha disponible y tus datos de contacto.</p>
+        </div>
+
+        <div class="steps-bar" id="stepsBar"></div>
+
+        <div class="form-card" id="wizardCard">
+
+          <!-- Paso 1 · Servicios -->
+          <div class="wizard-panel" id="panel-1">
+            <h3 style="font-size:1.55rem;margin-bottom:.4rem">1 · Elige tus servicios</h3>
+            <p class="muted" style="font-size:.92rem;margin-bottom:1.2rem">Puedes seleccionar uno o varios; se combinan en una sola cita sin mostrarte tiempos internos.</p>
+            <div class="svc-pick" id="svcPick"></div>
+          </div>
+
+          <!-- Paso 2 · Modalidad -->
+          <div class="wizard-panel" id="panel-2">
+            <h3 style="font-size:1.55rem;margin-bottom:.4rem">2 · ¿Dónde atendemos?</h3>
+            <p class="muted" style="font-size:.92rem;margin-bottom:1.2rem">Escoge la modalidad que te acomode.</p>
+            <div class="pick-grid">
+              <div class="pick-card" data-mode="casa">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+                <span><strong>En nuestro espacio · Alajuelita</strong><span>Atendemos en casa (zona de Alajuelita, San José). Coordinamos la dirección exacta al confirmar.</span></span>
+              </div>
+              <div class="pick-card" data-mode="domicilio">
+                <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4.5 11h15a1 1 0 0 1 1 1v5h-2M3.5 17v-5a1 1 0 0 1 1-1h-1"/><circle cx="7.5" cy="17" r="1.7"/><circle cx="16.5" cy="17" r="1.7"/></svg></span>
+                <span><strong>A domicilio · vamos a ti</strong><span>Nos desplazamos a tu casa o lugar indicado. La tarifa de desplazamiento se confirma según la zona.</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paso 3 · Fecha y hora -->
+          <div class="wizard-panel" id="panel-3">
+            <h3 style="font-size:1.55rem;margin-bottom:.4rem">3 · Fecha y hora disponible</h3>
+            <p class="muted" style="font-size:.92rem;margin-bottom:1.2rem">Solo publicamos horarios libres; las citas no se cruzan entre sí.</p>
+            <div class="form-grid-2">
+              <div class="field">
+                <label for="pickDate">Fecha</label>
+                <input type="date" id="pickDate">
+                <p class="err" id="dateErr">Selecciona una fecha válida (domingos cerrado).</p>
+              </div>
+              <div class="field" style="align-self:end">
+                <button class="btn btn--ghost btn--block" id="loadSlots">Consultar horarios</button>
+              </div>
+            </div>
+            <div id="slotZone" style="margin-top:1rem"></div>
+            <p class="date-note" id="slotNote"></p>
+          </div>
+
+          <!-- Paso 4 · Datos -->
+          <div class="wizard-panel" id="panel-4">
+            <h3 style="font-size:1.55rem;margin-bottom:.4rem">4 · Tus datos de contacto</h3>
+            <p class="muted" style="font-size:.92rem;margin-bottom:1.2rem">Servimos para confirmarte la cita; no se crea ninguna cuenta.</p>
+            <div class="form-grid-2">
+              <div class="field" id="fName">
+                <label for="fNameIn">Nombre completo *</label>
+                <input type="text" id="fNameIn" autocomplete="name">
+                <p class="err">Ingresa tu nombre.</p>
+              </div>
+              <div class="field" id="fPhone">
+                <label for="fPhoneIn">Teléfono *</label>
+                <input type="tel" id="fPhoneIn" inputmode="tel" autocomplete="tel" placeholder="Ej. 8888-8888">
+                <p class="err">Ingresa un teléfono de contacto.</p>
+              </div>
+            </div>
+            <div class="field" id="fEmail">
+              <label for="fEmailIn">Correo electrónico <span class="opt">opcional</span></label>
+              <input type="email" id="fEmailIn" autocomplete="email" placeholder="tucorreo@ejemplo.com">
+              <p class="err">Revisa el formato del correo.</p>
+            </div>
+            <div id="domicilioFields" class="hidden">
+              <div class="form-grid-2">
+                <div class="field" id="fDistrict">
+                  <label for="fDistrictIn">Distrito / zona *</label>
+                  <input type="text" id="fDistrictIn" placeholder="Ej. Alajuelita, San José Escazú...">
+                  <p class="err">Indica tu distrito o zona de domicilio.</p>
+                </div>
+                <div class="field" id="fAddress">
+                  <label for="fAddressIn">Dirección de referencia *</label>
+                  <input type="text" id="fAddressIn" placeholder="Casa, edificio, puntos de referencia">
+                  <p class="err">Indica una referencia de dirección.</p>
+                </div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="fNotes">Notas para la cita <span class="opt">opcional</span></label>
+              <textarea id="fNotes" placeholder="Diseño deseado, referencia de imágenes, detalles de horario..."></textarea>
+            </div>
+          </div>
+
+          <!-- Paso 5 · Resumen -->
+          <div class="wizard-panel" id="panel-5">
+            <h3 style="font-size:1.55rem;margin-bottom:.4rem">5 · Revisa y envía</h3>
+            <p class="muted" style="font-size:.92rem;margin-bottom:1.2rem">Confirma que todo esté correcto antes de enviar la solicitud.</p>
+            <div class="summary-box" id="summaryBox"></div>
+            <div class="field" style="display:flex;gap:.7rem;align-items:center">
+              <input type="checkbox" id="fConsent" style="width:17px;height:17px;accent-color:#7E5C9E">
+              <label for="fConsent" style="margin:0;font-size:.86rem;color:var(--ink-soft)">Acepto que LÚMINA Beauty contacte estos datos para coordinar mi cita.</label>
+            </div>
+          </div>
+
+          <!-- Éxito -->
+          <div class="wizard-panel" id="panel-done">
+            <div class="success-panel">
+              <div class="ok-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5L19.5 7"/></svg></div>
+              <h3 style="font-size:1.7rem">Solicitud enviada</h3>
+              <p class="muted">Tu reserva quedó registrada. La administración la revisará y te confirmará por teléfono o WhatsApp lo antes posible.</p>
+              <span class="ref-chip" id="doneRef"></span>
+              <p class="date-note">Puedes esperar la confirmación; si necesitas cambiar la hora, indícalo al responder el mensaje.</p>
+              <div style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-top:1.4rem">
+                <button class="btn btn--lav" id="newBooking">Hacer otra reserva</button>
+                <a class="btn btn--ghost" href="index.html">Volver al inicio</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Barra de navegación del wizard -->
+          <div id="wizardNav" style="display:flex;justify-content:space-between;gap:.9rem;margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line)">
+            <button class="btn btn--ghost" id="btnBack" disabled>Anterior</button>
+            <button class="btn btn--primary" id="btnNext">Continuar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/disponibilidad.js"></script>
+  <script src="js/reservar.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Club LÚMINA · Sellos y beneficios · LÚMINA Beauty</title>
+  <meta name="description" content="Club LÚMINA: acumula sellos con tus servicios de uñas, cejas y pestañas y canjea beneficios exclusivos.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="club">
+
+  <header id="site-header"></header>
+
+  <main>
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Club LÚMINA</span>
+          <h1 class="section-title">Tu tarjeta de sellos</h1>
+          <p class="section-sub">Cada sesión suma un sello. Al completar tu tarjeta, recibes un beneficio especial de cortesía. No necesitas cuenta: consulta con tu teléfono.</p>
+        </div>
+
+        <div class="club-layout">
+          <div class="reveal">
+            <div class="benefit" style="margin-bottom:1rem">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4l2 3H7l2-3V3z"/><path d="M5 14h14v4a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-4z"/></svg></span>
+              <div>
+                <strong>1 sello por cada servicio realizado</strong>
+                <p class="muted" style="margin:0;font-size:.88rem">Uñas, cejas o pestañas: al finalizar tu visita válida, la administradora registra un sello en tu tarjeta.</p>
+              </div>
+            </div>
+            <div class="benefit" style="margin-bottom:1rem">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 20V4M4 20h16M8 16v-5M12.5 16V8M17 16v-8"/></svg></span>
+              <div>
+                <strong>Progreso visible siempre</strong>
+                <p class="muted" style="margin:0;font-size:.88rem">Consulta cuántos sellos llevas y cuántos te faltan para tu próxima recompensa.</p>
+              </div>
+            </div>
+            <div class="benefit" style="margin-bottom:1rem">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M12 9v11M4 13h16M12 9S9 9.5 7.8 7.6C6.8 6 8 4.5 9.6 5c1.2.4 2.4 2.6 2.4 4zM12 9s3 .5 4.2-1.4C17.2 6 16 4.5 14.4 5c-1.2.4-2.4 2.6-2.4 4z"/></svg></span>
+              <div>
+                <strong>Recompensa al completar</strong>
+                <p class="muted" style="margin:0;font-size:.88rem" id="clubRewardText"></p>
+              </div>
+            </div>
+            <div class="benefit">
+              <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4.5 15.8 4.5 10.3A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.9c0 5.5-7.5 10.2-7.5 10.2z"/></svg></span>
+              <div>
+                <strong>Beneficios de temporada</strong>
+                <p class="muted" style="margin:0;font-size:.88rem">Prioridad en promociones y campañas especiales para clientas del Club.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="reveal reveal-d1">
+            <div class="form-card" style="margin-bottom:1.4rem">
+              <div class="field">
+                <label for="clubPhone">Teléfono de tus citas</label>
+                <input type="tel" id="clubPhone" inputmode="tel" placeholder="Ej. 8888-8888">
+              </div>
+              <div class="field">
+                <label for="clubName">Nombre <span class="opt">opcional</span></label>
+                <input type="text" id="clubName" placeholder="Tu nombre">
+              </div>
+              <button class="btn btn--lav btn--block" id="clubLook">Consultar mi tarjeta</button>
+              <p class="date-note">Tus datos se usan únicamente para asociar tus sellos e historial de citas.</p>
+            </div>
+
+            <div class="stamp-card" id="stampCard" hidden>
+              <div class="stamp-head">
+                <div>
+                  <h3 id="stampName">Mi tarjeta Club</h3>
+                  <small class="muted" id="stampRef"></small>
+                </div>
+                <span class="badge badge--active" id="stampBadge">En progreso</span>
+              </div>
+              <div class="stamp-progress"><span id="stampBar" style="width:0%"></span></div>
+              <div class="stamp-grid" id="stampGrid"></div>
+              <p class="date-note" id="stampReward" style="margin-top:1.2rem"></p>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:2.6rem;text-align:center">
+          <a class="btn btn--primary" href="reservar.html">Reservar mi próxima sesión</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/club.js"></script>
+</body>
+</html>
